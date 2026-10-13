@@ -22,6 +22,7 @@ class UserModel(AbstractUser, PermissionsMixin, BaseModel):
     role = models.CharField(max_length=7, choices=UserRole.choices)
     name = models.CharField(max_length=20)
     surname = models.CharField(max_length=16)
+    is_banned = models.BooleanField(default=False)
 
     objects = UserManager()
 

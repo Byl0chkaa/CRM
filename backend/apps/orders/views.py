@@ -17,7 +17,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from apps.orders.filters import OrderFilter
-from apps.orders.models import (CommentModel, GroupModel, OrderModel,
+from apps.orders.models import (NEW_Q, CommentModel, GroupModel, OrderModel,
                                 OrderStatusModel)
 from apps.orders.serializers import (CommentSerializer, GroupSerializer,
                                      OrderSerializer,
@@ -39,7 +39,7 @@ class OrderStatisticsView(APIView):
 
         stats = OrderModel.objects.aggregate(
             total = Count('id'),
-            new = Count('id', filter = Q(status = OrderStatusModel.NEW)),
+            new = Count('id', filter=NEW_Q),
             in_work = Count('id', filter = Q(status = OrderStatusModel.INWORK)),
             agree = Count('id', filter = Q(status = OrderStatusModel.AGREED)),
             disagree = Count('id', filter = Q(status = OrderStatusModel.DISAGREED)),
@@ -69,10 +69,13 @@ class CommentsView(ListCreateAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save(order=order, user=user)
 
-        if order.manager is None or order.status == OrderStatusModel.NEW:
+        if order.manager is None:
             order.manager = user
+
+        if order.status is None or order.status == OrderStatusModel.NEW:
             order.status = OrderStatusModel.INWORK
-            order.save(update_fields=['manager', 'status'])
+
+        order.save(update_fields=['manager', 'status'])
 
         return Response({'comment': serializer.data, 'order': OrderSerializer(order).data},
                         status=status.HTTP_201_CREATED)
@@ -116,7 +119,7 @@ class ExcelExport(APIView):
 
     def get(self, request, *args, **kwargs):
         base_queryset = OrderModel.objects.select_related('manager', 'group').all()
-        filtered_qs = OrderFilter(request.GET, queryset=OrderModel.objects.all()).qs
+        filtered_qs = OrderFilter(request.GET, queryset=base_queryset, request=request).qs
         workbook = Workbook()
         sheet = workbook.active
         sheet.title = 'Orders'

@@ -1,6 +1,7 @@
 from core.enums.regex import RegexPhoneNumber
 from django.core import validators as V
 from django.db import models
+from django.db.models import Q
 
 from apps.user.models import UserModel
 
@@ -33,6 +34,8 @@ class OrderStatusModel(models.TextChoices):
     AGREED = 'Agreed'
     DISAGREED = 'Disagreed'
     DUBBING = 'Dubbing'
+
+NEW_Q = Q(status=OrderStatusModel.NEW) | Q(status__isnull=True)
 
 class GroupModel(models.Model):
     group_name = models.CharField(max_length=20, unique=True)

@@ -10,7 +10,7 @@ REST_FRAMEWORK = {
         'core.authentication.BlackListJWTAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated'
+        'rest_framework.permissions.IsAuthenticated',
     ),
     'EXCEPTION_HANDLER': 'core.handlers.error_handler.error_handler',
 }

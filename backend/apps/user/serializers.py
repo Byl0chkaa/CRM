@@ -14,9 +14,9 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserModel
-        fields = ('id', 'email', 'name', 'surname', 'is_active', 'last_login', 'total', 'in_work', 'agree', 'disagree',
+        fields = ('id', 'email', 'name', 'surname', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agree', 'disagree',
                   'dubbing', 'new')
-        read_only_fields = ('id', 'is_active', 'last_login', 'total', 'in_work', 'agree', 'disagree', 'dubbing', 'new')
+        read_only_fields = ('id', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agree', 'disagree', 'dubbing', 'new')
 
 
 class ManagerCreateSerializer(serializers.ModelSerializer):

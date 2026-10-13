@@ -4,6 +4,7 @@ from core.authentication import (BlackListJWTAuthentication,
                                  blacklist_access_token)
 from core.services.jwt_service import ActivateToken, JWTService, RecoveryToken
 from rest_framework import status
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -21,8 +22,10 @@ class ActivateManagerView(GenericAPIView):
         data = self.request.data
         token = kwargs["token"]
         serializer = PasswordSerializer(data=data)
-        user = JWTService.verify_token(token, ActivateToken)
         serializer.is_valid(raise_exception=True)
+        user = JWTService.verify_token(token, ActivateToken)
+        if user.is_banned:
+            raise PermissionDenied('User is banned')
         user.set_password(serializer.validated_data['password'])
         user.is_active = True
         user.save()
@@ -37,8 +40,10 @@ class RecoverPasswordView(GenericAPIView):
         data = self.request.data
         token = kwargs["token"]
         serializer = PasswordSerializer(data=data)
-        user = JWTService.verify_token(token, RecoveryToken)
         serializer.is_valid(raise_exception=True)
+        user = JWTService.verify_token(token, RecoveryToken)
+        if user.is_banned:
+            raise PermissionDenied('User is banned')
         user.set_password(serializer.validated_data['password'])
         user.save()
         serializer = UserSerializer(user)

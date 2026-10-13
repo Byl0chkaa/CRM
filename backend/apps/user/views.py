@@ -23,7 +23,7 @@ class ManagerListView(ListAPIView):
                                           agree=Count('orders', filter=Q(orders__status=OrderStatusModel.AGREED)),
                                           disagree=Count('orders', filter=Q(orders__status=OrderStatusModel.DISAGREED)),
                                           dubbing=Count('orders', filter=Q(orders__status=OrderStatusModel.DUBBING)),
-                                          new=Count('orders', filter=Q(orders__status=OrderStatusModel.NEW)));
+                                          new=Count('orders', filter=Q(orders__status=OrderStatusModel.NEW) | Q(orders__status__isnull=True)))
 
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
     pagination_class = PagePagination
@@ -50,12 +50,18 @@ class GenerateRecoveryLinkView(GenericAPIView):
 
     def patch(self, request, *args, **kwargs):
         pk = kwargs['pk']
-        user = get_object_or_404(UserModel, id=pk)
+        user = get_object_or_404(UserModel, id=pk, role= UserRole.MANAGER)
+
+        if user.is_banned:
+            return Response({'error': 'User is banned'}, status=status.HTTP_400_BAD_REQUEST)
+
         if user.is_active:
             token = JWTService.create_token(user, RecoveryToken)
             recovery_link = f'api/auth/recovery/{token}'
-            return Response({'recovery_link': recovery_link}, status=status.HTTP_200_OK)
-        return Response({'error': 'User account is disabled'}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            token = JWTService.create_token(user, ActivateToken)
+            recovery_link = f'api/auth/activate/{token}'
+        return Response({'recovery_link': recovery_link}, status=status.HTTP_200_OK)
 
 
 class BanUnbanUserView(GenericAPIView):
@@ -63,22 +69,21 @@ class BanUnbanUserView(GenericAPIView):
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
     def patch(self, request, *args, **kwargs):
-        pk = kwargs['pk']
-        user = get_object_or_404(UserModel, id=pk)
-        data = request.data
-        is_active = data.get('is_active')
+        user = get_object_or_404(UserModel, id=kwargs['pk'])
+        is_active = request.data.get('is_active')
 
-        if is_active is None:
-            return Response({'error': 'is_active field is required'}, status=status.HTTP_400_BAD_REQUEST)
+        if not isinstance(is_active, bool):
+            return Response({'error': 'is_active is required'}, status=400)
 
         if user.role != UserRole.MANAGER:
-            return Response({'error': 'Only manager accounts can be banned or unbanned'},
-                            status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Only manager accounts can be banned or unbanned'}, status=400)
 
-        if user.is_active == is_active:
-            state = 'active' if is_active else 'banned'
-            return Response({'error': f'User is already {state}'}, status=status.HTTP_400_BAD_REQUEST)
+        ban = not is_active
+        if user.is_banned == ban:
+            state = 'banned' if ban else 'not banned'
+            return Response({'error': f'User is already {state}'}, status=400)
 
-        user.is_active = is_active
+        user.is_banned = ban
+        user.is_active = False if ban else user.has_usable_password()
         user.save()
         return Response({'user': UserSerializer(user).data}, status=status.HTTP_200_OK)
