@@ -7,16 +7,17 @@ UserModel = get_user_model()
 class UserSerializer(serializers.ModelSerializer):
     total = serializers.IntegerField(source='total_orders', read_only=True)
     in_work = serializers.IntegerField(read_only=True)
-    agree = serializers.IntegerField(read_only=True)
-    disagree = serializers.IntegerField(read_only=True)
+    agreed = serializers.IntegerField(read_only=True)
+    disagreed = serializers.IntegerField(read_only=True)
     dubbing = serializers.IntegerField(read_only=True)
     new = serializers.IntegerField(read_only=True)
 
+
     class Meta:
         model = UserModel
-        fields = ('id', 'email', 'name', 'surname', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agree', 'disagree',
-                  'dubbing', 'new')
-        read_only_fields = ('id', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agree', 'disagree', 'dubbing', 'new')
+        fields = ('id', 'email', 'name', 'surname', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agreed', 'disagreed',
+                  'dubbing', 'new', 'role')
+        read_only_fields = ('id', 'is_active', 'is_banned', 'last_login', 'total', 'in_work', 'agreed', 'disagreed', 'dubbing', 'new', 'role')
 
 
 class ManagerCreateSerializer(serializers.ModelSerializer):

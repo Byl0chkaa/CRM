@@ -1,0 +1,41 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #77ba53;
+    height: 80px;
+    padding: 5px 24px;
+    color: #ffffff;
+}
+
+.header_logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.header-user button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.header-user button:hover {
+    background-color: rgba(0, 0, 0, 0.24);
+}

@@ -2,6 +2,7 @@ import time
 
 from core.authentication import (BlackListJWTAuthentication,
                                  blacklist_access_token)
+from core.permissions import IsActiveUser
 from core.services.jwt_service import ActivateToken, JWTService, RecoveryToken
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied
@@ -29,6 +30,15 @@ class ActivateManagerView(GenericAPIView):
         user.set_password(serializer.validated_data['password'])
         user.is_active = True
         user.save()
+        serializer = UserSerializer(user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class MeView(GenericAPIView):
+    authentication_classes = (BlackListJWTAuthentication,)
+    permission_classes = (IsAuthenticated,IsActiveUser,)
+
+    def get(self,request):
+        user = request.user
         serializer = UserSerializer(user)
         return Response(serializer.data, status=status.HTTP_200_OK)
 

@@ -4,13 +4,13 @@ body {
     margin: 0;
     padding: 0;
     background-color: #fcfcfc;
-    display: block;
+    font-family: "Noto Sans JP", sans-serif;
 }
 
 .table-container {
-    padding: 40px 0;
+    padding: 0 0 24px;
     width: 100%;
-    font-family: "Noto Sans JP", sans-serif;
+    overflow-x: auto;
     box-sizing: border-box;
 }
 
@@ -23,22 +23,41 @@ body {
 
 .orders-table th {
     background-color: #75b851;
-    color: white;
-    padding: 15px 10px;
+    color: #ffffff;
+    padding: 9px 10px;
     font-weight: 600;
     white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+
+.orders-table th:hover {
+    background-color: #67a645;
 }
 
 .orders-table td {
-    padding: 12px 10px;
-    color: #333;
-    border-bottom: 1px solid #ececec;
+    padding: 10px;
+    color: #222222;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.orders-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
 }
 
 .orders-table tbody tr:nth-child(even) {
     background-color: #ececec;
 }
 
-.orders-table tbody tr:nth-child(odd) {
-    background-color: #ffffff;
+
+.orders-table tbody tr:hover,
+.orders-table tbody tr:nth-child(odd):hover,
+.orders-table tbody tr:nth-child(even):hover {
+    background-color: #43a047;
+    cursor: pointer;
+}
+
+.orders-table tbody tr:hover td {
+    color: #ffffff;
 }

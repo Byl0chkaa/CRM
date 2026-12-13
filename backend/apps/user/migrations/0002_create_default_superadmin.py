@@ -1,4 +1,3 @@
-from apps import user
 from django.contrib.auth.hashers import make_password
 from django.db import migrations
 
@@ -16,9 +15,6 @@ def create_superadmin(apps, schema_editor):
             is_superuser=True,
             is_active=True,
         )
-        user.set_password('admin')
-        user.save()
-
 
 def reverse_func(apps, schema_editor):
     UserModel = apps.get_model('user', 'UserModel')

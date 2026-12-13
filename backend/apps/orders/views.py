@@ -1,7 +1,7 @@
 from io import BytesIO
 
 from core.pagination import PagePagination
-from core.permissions import (IsActiveUser, IsAdminOrManagerRole,
+from core.permissions import (IsActiveUser, IsAdminOrManagerRole, IsAdminRole,
                               IsAssignmentManager)
 from django.db.models import Count, Q
 from django.http import HttpResponse
@@ -33,7 +33,7 @@ class OrderListView(ListCreateAPIView):
     pagination_class = PagePagination
 
 class OrderStatisticsView(APIView):
-    permission_classes = [IsAuthenticated, IsAdminUser]
+    permission_classes = [IsAuthenticated, IsAdminRole]
 
     def get(self, request, *args, **kwargs):
 
@@ -41,8 +41,8 @@ class OrderStatisticsView(APIView):
             total = Count('id'),
             new = Count('id', filter=NEW_Q),
             in_work = Count('id', filter = Q(status = OrderStatusModel.INWORK)),
-            agree = Count('id', filter = Q(status = OrderStatusModel.AGREED)),
-            disagree = Count('id', filter = Q(status = OrderStatusModel.DISAGREED)),
+            agreed = Count('id', filter = Q(status = OrderStatusModel.AGREED)),
+            disagreed = Count('id', filter = Q(status = OrderStatusModel.DISAGREED)),
             dubbing = Count('id', filter = Q(status = OrderStatusModel.DUBBING))
         )
         serializer = OrdersStatisticsSerializer(stats)

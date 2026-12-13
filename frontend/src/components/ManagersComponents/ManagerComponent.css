@@ -1,0 +1,69 @@
+.managers {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.manager-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px;
+    background-color: #fff;
+    border: 2px solid #75b851;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.manager-info {
+    width: 260px;
+    word-break: break-word;
+}
+
+.manager-info p {
+    margin: 2px 0;
+}
+
+.manager-stats {
+    width: 160px;
+}
+
+.manager-stats .statistics {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.manager-actions-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.manager-message {
+    margin: 0;
+    font-size: 13px;
+}
+
+.manager-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+}
+
+.manager-actions button {
+    width: auto;
+    flex: 0 0 auto;
+}
+
+
+@media (max-width: 800px) {
+    .manager-card {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

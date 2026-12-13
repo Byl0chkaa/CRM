@@ -20,10 +20,10 @@ class ManagerListView(ListAPIView):
     def get_queryset(self):
         return UserModel.objects.filter(role=UserRole.MANAGER).annotate(total_orders=Count('orders'),
                                           in_work=Count('orders', filter=Q(orders__status=OrderStatusModel.INWORK)),
-                                          agree=Count('orders', filter=Q(orders__status=OrderStatusModel.AGREED)),
-                                          disagree=Count('orders', filter=Q(orders__status=OrderStatusModel.DISAGREED)),
+                                          agreed=Count('orders', filter=Q(orders__status=OrderStatusModel.AGREED)),
+                                          disagreed=Count('orders', filter=Q(orders__status=OrderStatusModel.DISAGREED)),
                                           dubbing=Count('orders', filter=Q(orders__status=OrderStatusModel.DUBBING)),
-                                          new=Count('orders', filter=Q(orders__status=OrderStatusModel.NEW) | Q(orders__status__isnull=True)))
+                                          new=Count('orders', filter=Q(orders__status=OrderStatusModel.NEW) | Q(orders__status__isnull=True) | Q(orders__status=''))).order_by('-id')
 
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
     pagination_class = PagePagination
@@ -39,7 +39,7 @@ class CreateManagerView(CreateAPIView):
         serializer.is_valid(raise_exception=True)
         instance = serializer.save(role=UserRole.MANAGER)
         token = JWTService.create_token(instance, ActivateToken)
-        activation_link = f'api/auth/activate/{token}'
+        activation_link = f'activate/{token}'
         return Response({'activation_link': activation_link, 'user': serializer.data},
                         status=status.HTTP_201_CREATED)
 
@@ -57,10 +57,10 @@ class GenerateRecoveryLinkView(GenericAPIView):
 
         if user.is_active:
             token = JWTService.create_token(user, RecoveryToken)
-            recovery_link = f'api/auth/recovery/{token}'
+            recovery_link = f'recovery/{token}'
         else:
             token = JWTService.create_token(user, ActivateToken)
-            recovery_link = f'api/auth/activate/{token}'
+            recovery_link = f'activate/{token}'
         return Response({'recovery_link': recovery_link}, status=status.HTTP_200_OK)
 
 

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fcfcfc;
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    background-color: #44a148;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #36853a;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+    background-color: #ececec;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #75b851;
+}
+
+input[type="checkbox"] {
+    padding: 0;
+}
+
+.error {
+    color: #a30000;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #fff;
+    color: #333;
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.orders-table tbody tr.order-row {
+    cursor: pointer;
+}
+
+.orders-table tbody tr.order-row:hover {
+    background-color: #43a047;
+}
+
+.orders-table tbody tr.order-row:hover td {
+    color: #ffffff;
+}
+
+.orders-table tbody tr.order-details td {
+    background-color: #ffffff;
+    color: #222222;
+    white-space: normal;
+}

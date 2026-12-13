@@ -1,0 +1,88 @@
+.create-manager-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+.create-manager-modal {
+    width: 100%;
+    max-width: 280px;
+    background-color: #ffffff;
+    padding: 28px 24px 24px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.create-manager-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.create-manager-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f353a;
+    margin-bottom: 8px;
+}
+
+.create-manager-field input {
+    height: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ececec;
+    color: #2f353a;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.create-manager-field input::placeholder {
+    color: #8c939a;
+    font-size: 12px;
+}
+
+.create-manager-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.create-manager-actions button {
+    flex: 1;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background-color: #44a148;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.create-manager-actions button:hover:not(:disabled) {
+    background-color: #36853a;
+}
+
+.create-manager-actions button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.create-manager-modal .error-message {
+    color: #A30000;
+    font-size: 12px;
+    margin: 4px 0 0;
+}

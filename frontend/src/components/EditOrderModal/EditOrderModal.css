@@ -1,0 +1,54 @@
+
+
+.edit-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 30px;
+    align-items: start;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+}
+
+.add-group-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 4px 14px;
+}
+
+.add-group-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.add-group-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.edit-form > .error {
+    grid-column: 1 / -1;
+}
+
+.edit-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .edit-form {
+        grid-template-columns: 1fr;
+    }
+}

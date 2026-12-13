@@ -35,7 +35,7 @@ class OrderStatusModel(models.TextChoices):
     DISAGREED = 'Disagreed'
     DUBBING = 'Dubbing'
 
-NEW_Q = Q(status=OrderStatusModel.NEW) | Q(status__isnull=True)
+NEW_Q = Q(status=OrderStatusModel.NEW) | Q(status__isnull=True) | Q(status='')
 
 class GroupModel(models.Model):
     group_name = models.CharField(max_length=20, unique=True)
