@@ -22,16 +22,6 @@ class OrderSerializer(serializers.ModelSerializer):
             instance.manager = None
         return super().update(instance, validated_data)
 
-    def create(self, validated_data):
-        group_name = validated_data.pop('group', None)
-        if group_name:
-            group_obj, created = GroupModel.objects.get_or_create(
-                group_name=group_name
-            )
-            validated_data['group'] = group_obj
-
-        return super().create(validated_data)
-
     def validate(self, attrs):
         total = attrs.get('sum', getattr(self.instance, 'sum', None))
         paid = attrs.get('alreadyPaid', getattr(self.instance, 'alreadyPaid', None))

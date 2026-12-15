@@ -18,7 +18,13 @@ const OrderComponent = ({order, isExpanded, onToggle, onOrderUpdate, me}) => {
                 <td>{order.sum ?? 'null'}</td>
                 <td>{order.alreadyPaid ?? 'null'}</td>
                 <td>{order.group ?? 'null'}</td>
-                <td>{order.created_at || 'null'}</td>
+                <td>{order.created_at
+                    ? new Date(order.created_at).toLocaleDateString('en-US', {
+                        month: 'long',
+                        day: '2-digit',
+                        year: 'numeric'
+                    })
+                    : 'null'}</td>
                 <td>{order.manager || 'null'}</td>
             </tr>
 

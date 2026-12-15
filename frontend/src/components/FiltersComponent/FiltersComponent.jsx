@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {useSearchParams} from "react-router-dom";
 import {ordersService} from "../../services/ordersService";
 import {COURSES, FORMATS, TYPES, STATUSES} from "../../constants/options";
@@ -11,8 +11,10 @@ const FILTER_KEYS = [
 
 const EMPTY_VALUES = Object.fromEntries(FILTER_KEYS.map(key => [key, '']));
 
-const FiltersComponent = () => {
+const FiltersComponent = ({onRefresh}) => {
     const [searchParams, setSearchParams] = useSearchParams();
+    const searchParamsRef = useRef(searchParams);
+    searchParamsRef.current = searchParams;
     const [value, setValue] = useState(() =>
         Object.fromEntries(FILTER_KEYS.map(key => [key, searchParams.get(key) || '']))
     );
@@ -26,7 +28,8 @@ const FiltersComponent = () => {
 
     useEffect(() => {
         const timeout = setTimeout(() => {
-            const next = new URLSearchParams(searchParams);
+            const current = searchParamsRef.current;
+            const next = new URLSearchParams(current);
 
             FILTER_KEYS.forEach(key => {
                 if (!value[key]) {
@@ -36,7 +39,7 @@ const FiltersComponent = () => {
                 }
             });
 
-            if (next.toString() === searchParams.toString()) {
+            if (next.toString() === current.toString()) {
                 return;
             }
             next.set('page', '1');
@@ -44,7 +47,7 @@ const FiltersComponent = () => {
         }, 500);
 
         return () => clearTimeout(timeout);
-    }, [value]);
+    }, [value, setSearchParams]);
 
     const handleChange = (e) => {
         const {name, value: fieldValue, type, checked} = e.target;
@@ -60,6 +63,7 @@ const FiltersComponent = () => {
     const handleReset = () => {
         setValue(EMPTY_VALUES);
         setSearchParams(new URLSearchParams());
+        onRefresh();
     };
     const handleExportClick = async () => {
         try {

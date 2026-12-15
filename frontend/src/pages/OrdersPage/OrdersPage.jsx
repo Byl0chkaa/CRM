@@ -66,7 +66,7 @@ const OrdersPage = () => {
     }
     return (
         <div>
-            <FiltersComponent/>
+            <FiltersComponent onRefresh={() => setRefreshKey(prev => prev + 1)}/>
             <OrdersComponent orders={orders} me={me} handleOrdering={handleOrdering} onOrderUpdate={handleOrderUpdate}/>
             <PaginationComponent
                 currentPage={currentPage}

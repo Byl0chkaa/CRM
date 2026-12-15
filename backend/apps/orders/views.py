@@ -9,12 +9,12 @@ from django_filters.rest_framework import DjangoFilterBackend
 from openpyxl import Workbook
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied, ValidationError
-from rest_framework.generics import (GenericAPIView, ListCreateAPIView,
-                                     UpdateAPIView, get_object_or_404)
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.generics import (GenericAPIView, ListAPIView,
+                                     ListCreateAPIView, UpdateAPIView,
+                                     get_object_or_404)
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from apps.orders.filters import OrderFilter
 from apps.orders.models import (NEW_Q, CommentModel, GroupModel, OrderModel,
@@ -24,7 +24,7 @@ from apps.orders.serializers import (CommentSerializer, GroupSerializer,
                                      OrdersStatisticsSerializer)
 
 
-class OrderListView(ListCreateAPIView):
+class OrderListView(ListAPIView):
     permission_classes = [IsAuthenticated, IsActiveUser]
     queryset = OrderModel.objects.all()
     serializer_class = OrderSerializer
@@ -33,7 +33,7 @@ class OrderListView(ListCreateAPIView):
     pagination_class = PagePagination
 
 class OrderStatisticsView(APIView):
-    permission_classes = [IsAuthenticated, IsAdminRole]
+    permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
     def get(self, request, *args, **kwargs):
 
