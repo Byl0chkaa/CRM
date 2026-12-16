@@ -163,8 +163,8 @@ const FiltersComponent = ({onRefresh}) => {
                     </svg>
                 </button>
                 <button type='button' className="filters-btn" onClick={handleExportClick}>
-                    <svg xmlns="http://w3.org" width="25" height="25" viewBox="0 0 24 24" fill="#ffffff">
-                        <path fill-rule="evenodd" clip-rule="evenodd"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="#ffffff">
+                        <path fillRule="evenodd" clipRule="evenodd"
                               d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM9.2 12l1.8 2.6L12.8 12h1.7l-2.6 3.5 2.7 3.5h-1.7l-1.9-2.6-1.9 2.6H7.4l2.7-3.5L7.5 12h1.7z"/>
                     </svg>
 

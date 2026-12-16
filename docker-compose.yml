@@ -22,7 +22,7 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
       - ./backend/static:/usr/share/nginx/doc
-      - ./client:/usr/share/ngnix/html
+      - ./backend/storage:/usr/share/nginx/html/storage
     networks:
       - default
   frontend:

@@ -12,6 +12,8 @@ from apps.orders.models import OrderStatusModel
 from apps.user.models import UserRole
 from apps.user.serializers import (ManagerCreateSerializer, UserModel,
                                    UserSerializer)
+from drf_yasg import openapi
+from drf_yasg.utils import swagger_auto_schema, no_body
 
 
 class ManagerListView(ListAPIView):
@@ -19,11 +21,18 @@ class ManagerListView(ListAPIView):
 
     def get_queryset(self):
         return UserModel.objects.filter(role=UserRole.MANAGER).annotate(total_orders=Count('orders'),
-                                          in_work=Count('orders', filter=Q(orders__status=OrderStatusModel.INWORK)),
-                                          agreed=Count('orders', filter=Q(orders__status=OrderStatusModel.AGREED)),
-                                          disagreed=Count('orders', filter=Q(orders__status=OrderStatusModel.DISAGREED)),
-                                          dubbing=Count('orders', filter=Q(orders__status=OrderStatusModel.DUBBING)),
-                                          new=Count('orders', filter=Q(orders__status=OrderStatusModel.NEW) | Q(orders__status__isnull=True) | Q(orders__status=''))).order_by('-id')
+                                                                        in_work=Count('orders', filter=Q(
+                                                                            orders__status=OrderStatusModel.INWORK)),
+                                                                        agreed=Count('orders', filter=Q(
+                                                                            orders__status=OrderStatusModel.AGREED)),
+                                                                        disagreed=Count('orders', filter=Q(
+                                                                            orders__status=OrderStatusModel.DISAGREED)),
+                                                                        dubbing=Count('orders', filter=Q(
+                                                                            orders__status=OrderStatusModel.DUBBING)),
+                                                                        new=Count('orders', filter=Q(
+                                                                            orders__status=OrderStatusModel.NEW) | Q(
+                                                                            orders__status__isnull=True) | Q(
+                                                                            orders__status=''))).order_by('-id')
 
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
     pagination_class = PagePagination
@@ -34,6 +43,13 @@ class CreateManagerView(CreateAPIView):
     serializer_class = ManagerCreateSerializer
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
+    @swagger_auto_schema(responses={201: openapi.Schema(
+        type=openapi.TYPE_OBJECT,
+        properties={
+            'activation_link': openapi.Schema(type=openapi.TYPE_STRING),
+            'user': openapi.Schema(type=openapi.TYPE_OBJECT),
+        },
+    )})
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -48,9 +64,11 @@ class GenerateRecoveryLinkView(GenericAPIView):
     queryset = UserModel.objects.all()
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
+    @swagger_auto_schema(request_body=no_body, responses={200: openapi.Schema(type=openapi.TYPE_OBJECT, properties={
+        'recovery_link': openapi.Schema(type=openapi.TYPE_STRING)}, )},)
     def patch(self, request, *args, **kwargs):
         pk = kwargs['pk']
-        user = get_object_or_404(UserModel, id=pk, role= UserRole.MANAGER)
+        user = get_object_or_404(UserModel, id=pk, role=UserRole.MANAGER)
 
         if user.is_banned:
             return Response({'error': 'User is banned'}, status=status.HTTP_400_BAD_REQUEST)
@@ -68,6 +86,18 @@ class BanUnbanUserView(GenericAPIView):
     queryset = UserModel.objects.all()
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
+    @swagger_auto_schema(
+        operation_description='is_active=false bans the manager, is_active=true unbans.',
+        request_body=openapi.Schema(
+            type=openapi.TYPE_OBJECT,
+            required=['is_active'],
+            properties={'is_active': openapi.Schema(type=openapi.TYPE_BOOLEAN)},
+        ),
+        responses={200: openapi.Schema(
+            type=openapi.TYPE_OBJECT,
+            properties={'user': openapi.Schema(type=openapi.TYPE_OBJECT)},
+        )},
+    )
     def patch(self, request, *args, **kwargs):
         user = get_object_or_404(UserModel, id=kwargs['pk'])
         is_active = request.data.get('is_active')

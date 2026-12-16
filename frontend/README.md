@@ -1,70 +1,131 @@
-# Getting Started with Create React App
+# CRM — Programming School
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+CRM for processing student course applications (orders): table with filters, sorting and pagination,
+comments, order editing, Excel export, and an admin panel for managing managers.
 
-## Available Scripts
+**Stack and versions**
 
-In the project directory, you can run:
+| Layer            | Technology                                                                                                  |
+|:-----------------|:------------------------------------------------------------------------------------------------------------|
+| Backend          | Python 3.13, Django 6.0, Django REST Framework 3.17, SimpleJWT, django-filter, openpyxl, drf-yasg (Swagger) |
+| Frontend         | Node 20, React 19, react-router-dom 7, axios (Create React App 5)                                           |
+| Database         | MySQL 8.0 (cloud, e.g. AWS RDS)                                                                             |
+| Cache            | Redis (blacklist of logged-out access tokens)                                                               |
+| Infrastructure   | Docker + Docker Compose v2, nginx                                                                           |
 
-### `npm start`
+Everything runs in Docker, so nothing except Docker has to be installed on your machine.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Why MySQL only (no MongoDB)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The data is relational: orders belong to groups and managers, comments belong to orders and users.
+Filtering, sorting by related columns, per-manager statistics and foreign keys are natural in SQL, and
+one database keeps the project simple. A second database (MongoDB) would add infrastructure and
+synchronisation problems without giving anything this project needs, so it is not used.
 
-### `npm test`
+## Quick start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Requirements
+- Docker Desktop (or Docker Engine) with Docker Compose v2: `docker --version`, `docker compose version`
+- Git
+- A cloud MySQL 8 database reachable from your machine (see step 3)
 
-### `npm run build`
+### 2. Clone and configure
+```bash
+git clone <repository-url>
+cd CRM-master
+cp .env.example .env
+```
+Open `.env` and fill it in:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Variable                       | Meaning                                           |
+|:-------------------------------|:--------------------------------------------------|
+| `SECRET_KEY`                   | any long random string (Django secret key)        |
+| `DEBUG`                        | `True` for local run                              |
+| `MYSQL_HOST`                   | host of your cloud database                       |
+| `MYSQL_PORT`                   | usually `3306`                                    |
+| `MYSQL_DATABASE`               | database name (create it empty first, see step 3) |
+| `MYSQL_USER`, `MYSQL_PASSWORD` | database credentials                              |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Redis needs no configuration (`REDIS_HOST=redis`, `REDIS_PORT=6379` are the defaults).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Prepare the cloud database
+1. Create a MySQL 8 instance (AWS RDS, db4free or any cloud MySQL) and make sure your IP is allowed
+   to connect (security group / firewall, port 3306).
+2. Create an empty database.
 
-### `npm run eject`
+### 4. Start the project
+```bash
+docker compose up --build
+```
+On start the backend automatically runs `collectstatic` and `migrate`.
+The migrations create all tables **and the default superadmin** (see below).
+The first start takes a few minutes: the frontend container runs `npm install`.
+Wait until the log shows `Compiled successfully`, then open the site.
+All imported orders have no status, which the CRM treats as **New**.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Where everything is
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| What                            | URL                                                         |
+|:--------------------------------|:------------------------------------------------------------|
+| Site (login page)               | <http://localhost/login> (also <http://localhost/>)         |
+| Frontend dev server (direct)    | <http://localhost:3000>                                     |
+| API                             | <http://localhost/api/> (also <http://localhost:8000/api/>) |
+| **API documentation (Swagger)** | <http://localhost/api/doc/>                                 |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Default superadmin (created by migration `user.0002_create_default_superadmin`):
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- email: `admin@gmail.com`
+- password: `admin`
 
-## Learn More
+Change this password for any real deployment.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## API documentation and Postman
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Swagger UI: <http://localhost/api/doc/>. Press **Authorize** and enter `Bearer <access_token>`
+  (get the token from `POST /api/auth/login/`).
+- Postman collection: `CRM.postman_collection.json` in the repository root. Import it into Postman and set
+  the collection variable `host` to `http://localhost/api`.
 
-### Code Splitting
+Main endpoints (prefix `/api`):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Method     | Path                                              | Description                                                          |
+|:-----------|:--------------------------------------------------|:---------------------------------------------------------------------|
+| POST       | `/auth/login/`, `/auth/refresh/`, `/auth/logout/` | JWT login, refresh, logout (token is blacklisted)                    |
+| GET        | `/auth/me/`                                       | current user                                                         |
+| PATCH      | `/auth/activate/<token>/`                         | manager sets a password (activation)                                 |
+| POST       | `/auth/recovery/<token>/`                         | manager sets a new password (recovery)                               |
+| GET        | `/orders/`                                        | orders list: pagination (`page`, `size`), sorting (`order`), filters |
+| PATCH      | `/orders/<id>/edit/`                              | edit an order (only free or own orders)                              |
+| GET, POST  | `/orders/<id>/comments/`                          | comments of an order                                                 |
+| GET, POST  | `/orders/groups/`                                 | groups                                                               |
+| GET        | `/orders/export/`                                 | Excel with the currently filtered orders                             |
+| GET        | `/orders/order-statistics/`                       | statistics by status (admin)                                         |
+| GET        | `/adminPannel/`                                   | managers with statistics (admin)                                     |
+| POST       | `/adminPannel/create/`                            | create a manager (admin)                                             |
+| PATCH      | `/adminPannel/<id>/recovery/`                     | activation / password recovery link (admin)                          |
+| PATCH      | `/adminPannel/<id>/status/`                       | body `{"is_active": false}` = Ban, `true` = Unban (admin)            |
 
-### Analyzing the Bundle Size
+Errors use the standard DRF format (`{"detail": ...}` or `{"field": [...]}`); the admin recovery and
+ban endpoints return `{"error": ...}`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## How it works (short)
 
-### Making a Progressive Web App
+- **Roles:** `admin` and `manager`. There is no public registration: the admin creates managers.
+- **Activation / recovery:** the admin presses *Activate* or *Recovery password* on a manager card and gets a
+  one-time link (`/activate/<token>` or `/recovery/<token>`, valid 30 minutes). The admin sends the link to
+  the manager, who sets a password on that page and then logs in.
+- **Orders:** a manager can comment on or edit only a free order or their own one. The first comment assigns the
+  order to the manager; setting the status to `New` or empty releases it.
+- **Statuses:** `In work`, `New`, `Agreed`, `Disagreed`, `Dubbing`. Note: the spec calls them
+  `Agree`/`Disagree`; this project deliberately uses `Agreed`/`Disagreed` everywhere (database, API, UI).
+- **Sorting:** clicking a column header cycles ascending → descending → no sorting.
+- **Filters, page and sorting live in the URL**, so a page can be reloaded or shared.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Troubleshooting
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **502 Bad Gateway on `http://localhost/`** — the frontend is still installing/compiling. Wait for
+  `Compiled successfully` in `docker compose logs -f frontend`, then `docker compose restart web`.
+- **Backend cannot connect to the database** — check `MYSQL_*` in `.env` and that your IP is allowed in the
+  cloud database firewall / security group.
+- **Frontend does not pick up file changes** — polling is already enabled
+  (`CHOKIDAR_USEPOLLING`, `WATCHPACK_POLLING`); restart the `frontend` container if needed.

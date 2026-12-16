@@ -22,7 +22,8 @@ from apps.orders.models import (NEW_Q, CommentModel, GroupModel, OrderModel,
 from apps.orders.serializers import (CommentSerializer, GroupSerializer,
                                      OrderSerializer,
                                      OrdersStatisticsSerializer)
-
+from drf_yasg import openapi
+from drf_yasg.utils import swagger_auto_schema
 
 class OrderListView(ListAPIView):
     permission_classes = [IsAuthenticated, IsActiveUser]
@@ -35,6 +36,7 @@ class OrderListView(ListAPIView):
 class OrderStatisticsView(APIView):
     permission_classes = [IsAuthenticated, IsAdminRole, IsActiveUser]
 
+    @swagger_auto_schema(responses={200: openapi.Response(description="OK", schema=OrdersStatisticsSerializer(),)})
     def get(self, request, *args, **kwargs):
 
         stats = OrderModel.objects.aggregate(
@@ -54,6 +56,8 @@ class CommentsView(ListCreateAPIView):
     serializer_class = CommentSerializer
 
     def get_queryset(self):
+        if getattr(self, 'swagger_fake_view', False):
+            return CommentModel.objects.none()
         order_id = self.kwargs['order_id']
         return CommentModel.objects.filter(order_id=order_id).select_related('user')
 
@@ -117,6 +121,10 @@ class GroupListView(ListCreateAPIView):
 class ExcelExport(APIView):
     permission_classes = [IsAuthenticated, IsActiveUser, IsAdminOrManagerRole]
 
+    @swagger_auto_schema(
+        operation_description='Download .xlsx with orders. Accepts the same query filters as GET /orders/.',
+        responses={200: openapi.Response('Excel file (.xlsx)')},
+    )
     def get(self, request, *args, **kwargs):
         base_queryset = OrderModel.objects.select_related('manager', 'group').all()
         filtered_qs = OrderFilter(request.GET, queryset=base_queryset, request=request).qs

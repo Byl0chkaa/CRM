@@ -1,5 +1,7 @@
 import time
 
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 from core.authentication import (BlackListJWTAuthentication,
                                  blacklist_access_token)
 from core.permissions import IsActiveUser
@@ -19,6 +21,8 @@ from apps.user.serializers import UserSerializer
 class ActivateManagerView(GenericAPIView):
     permission_classes = (AllowAny,)
 
+    @swagger_auto_schema(request_body=PasswordSerializer,
+                         responses={200: openapi.Response(description="OK", schema=UserSerializer())})
     def patch(self, request, *args, **kwargs):
         data = self.request.data
         token = kwargs["token"]
@@ -33,11 +37,13 @@ class ActivateManagerView(GenericAPIView):
         serializer = UserSerializer(user)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
+
 class MeView(GenericAPIView):
     authentication_classes = (BlackListJWTAuthentication,)
-    permission_classes = (IsAuthenticated,IsActiveUser,)
+    permission_classes = (IsAuthenticated, IsActiveUser,)
 
-    def get(self,request):
+    @swagger_auto_schema(responses={200: openapi.Response(description="OK", schema=UserSerializer())})
+    def get(self, request):
         user = request.user
         serializer = UserSerializer(user)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -46,6 +52,8 @@ class MeView(GenericAPIView):
 class RecoverPasswordView(GenericAPIView):
     permission_classes = (AllowAny,)
 
+    @swagger_auto_schema(request_body=PasswordSerializer,
+                         responses={200: openapi.Response(description="OK", schema=UserSerializer())})
     def post(self, request, *args, **kwargs):
         data = self.request.data
         token = kwargs["token"]
@@ -64,6 +72,14 @@ class LogoutView(GenericAPIView):
     authentication_classes = (BlackListJWTAuthentication,)
     permission_classes = (IsAuthenticated,)
 
+    @swagger_auto_schema(
+        request_body=openapi.Schema(
+            type=openapi.TYPE_OBJECT,
+            required=['refresh'],
+            properties={'refresh': openapi.Schema(type=openapi.TYPE_STRING)},
+        ),
+        responses={205: 'Logged out', 400: 'Invalid or missing refresh token'},
+    )
     def post(self, request, *args, **kwargs):
         refresh_token = request.data.get("refresh")
 
