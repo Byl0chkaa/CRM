@@ -1,0 +1,2429 @@
+{
+  "info": {
+    "_postman_id": "afaa539b-2b97-40b5-85ca-f6a0be967e96",
+    "name": "CRM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52315553",
+    "_collection_link": "https://go.postman.co/collection/52315553-afaa539b-2b97-40b5-85ca-f6a0be967e96?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "res = pm.response.json()\r",
+                  "pm.environment.set(\"access\", res.access);\r",
+                  "pm.environment.set(\"refresh\", res.refresh);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com",
+                  "type": "text",
+                  "uuid": "3c35e3df-6813-4295-a48f-667f862a7283"
+                },
+                {
+                  "key": "password",
+                  "value": "admin",
+                  "type": "text",
+                  "uuid": "57ad3e2f-d090-457a-a079-326f6e3dee49"
+                },
+                {
+                  "key": "email",
+                  "value": "test@gmail.com",
+                  "type": "text",
+                  "uuid": "26a6f74e-9442-4088-aa26-b1a753cdd430",
+                  "disabled": true
+                },
+                {
+                  "key": "password",
+                  "value": "AA12345Q",
+                  "type": "text",
+                  "uuid": "28c4b181-d14e-4b64-bc94-24ac339fef73",
+                  "disabled": true
+                },
+                {
+                  "key": "email",
+                  "value": "oleg@gmail.com",
+                  "type": "text",
+                  "uuid": "ec7f4538-c9b0-4f6e-9d03-ce40926c8857",
+                  "disabled": true
+                },
+                {
+                  "key": "password",
+                  "value": "Aaa12345",
+                  "type": "text",
+                  "uuid": "2bdfe018-7517-4113-9b1d-f2648b445f46",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/auth/login/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "login",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "admin@gmail.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin"
+                    },
+                    {
+                      "key": "email",
+                      "value": "test@gmail.com",
+                      "disabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "AA12345Q",
+                      "disabled": true
+                    },
+                    {
+                      "key": "email",
+                      "value": "oleg@gmail.com",
+                      "disabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "Aaa12345",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/auth/login/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:26:39 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "489"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQyOTM5OSwiaWF0IjoxNzk3NDI3NTk5LCJqdGkiOiJiOWNjMGM4NGJkODk0ZTNlYmUzMjI5MTY2YTFmYmU2YiIsInVzZXJfaWQiOiIxIn0.YLQzy_pHk1NCz_pPH4iscilazLRCrr8KbPTDjt1-h7E\",\n  \"access\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NDI5Mzk5LCJpYXQiOjE3OTc0Mjc1OTksImp0aSI6Ijc1NzBkMDY3OWIwYjQ5OGNhMTczNmVjZTAzZWExMjgzIiwidXNlcl9pZCI6IjEifQ.H6JgKHDL4q3-_A4xY0rYCTjAiWjrDVTJKyobPdL8zzw\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "refresh",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "refresh",
+                  "value": "{{refresh}}",
+                  "type": "text",
+                  "uuid": "c47fba5f-591d-4844-b9f3-520741915f8b"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/auth/refresh/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "refresh",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "refresh",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "refresh",
+                      "value": "{{refresh}}"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/auth/refresh/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:37:04 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "489"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"access\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NDMwMDIzLCJpYXQiOjE3OTc0MjgyMjMsImp0aSI6IjcyMWFiMGU0Y2NjYzQ3YTI4MDBjMTQ3ODk4OTU1MmIwIiwidXNlcl9pZCI6IjEifQ.I7W6zj5puxAncTn3WKcxwLsdvpUdEZD13XDE1W3grO8\",\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQzMDAyMywiaWF0IjoxNzk3NDI4MjIzLCJqdGkiOiJkZWRlYTNmZTA3OTA0M2MxYmQxNDM2OTM5YmUzZTMwNiIsInVzZXJfaWQiOiIxIn0.peymsmzCwXz8XpbrnDq0d0EyZwZ07DZgRRN3HZlu9ho\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "activate manager",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "AA12345Q",
+                  "type": "text",
+                  "uuid": "be2dc876-1d5e-44cd-8e25-d27bbcd31333"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "AA12345Q",
+                  "type": "text",
+                  "uuid": "08ca132c-57d0-4942-9179-a94125bff527"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/auth/activate/{{activation_token}}/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "activate",
+                "{{activation_token}}",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "activate manager",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "password",
+                      "value": "AA12345Q"
+                    },
+                    {
+                      "key": "confirm_password",
+                      "value": "AA12345Q"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/auth/activate/{{activation_token}}/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "activate",
+                    "{{activation_token}}",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:36:42 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "159"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 5,\n  \"email\": \"test1@gmail.com\",\n  \"name\": \"Валентин\",\n  \"surname\": \"Олегович\",\n  \"is_active\": true,\n  \"is_banned\": false,\n  \"last_login\": null,\n  \"role\": \"manager\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "password recovery",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "Aaa12345",
+                  "type": "text",
+                  "uuid": "8280b4f9-5be9-4da7-a31d-6a9309ced8b6"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "Aaa12345",
+                  "type": "text",
+                  "uuid": "a53cd5d4-641e-4b7c-a85d-e40e87e9bcbd"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/auth/recovery/{{recovery_token}}/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "recovery",
+                "{{recovery_token}}",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "password recovery",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "password",
+                      "value": "Aaa12345"
+                    },
+                    {
+                      "key": "confirm_password",
+                      "value": "Aaa12345"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/auth/recovery/{{recovery_token}}/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "recovery",
+                    "{{recovery_token}}",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:37:13 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "159"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 5,\n  \"email\": \"test1@gmail.com\",\n  \"name\": \"Валентин\",\n  \"surname\": \"Олегович\",\n  \"is_active\": true,\n  \"is_banned\": false,\n  \"last_login\": null,\n  \"role\": \"manager\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "refresh",
+                  "value": "{{refresh}}",
+                  "type": "text",
+                  "uuid": "b9259afc-3714-4b8c-8ef0-aa17ff8830ce"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/auth/logout/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "logout",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "logout",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "refresh",
+                      "value": "{{refresh}}"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/auth/logout/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:39:05 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "37"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Invalid or expired token\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "me",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/auth/me/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "me",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/auth/me/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:37:22 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "160"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"email\": \"admin@gmail.com\",\n  \"name\": \"admin\",\n  \"surname\": \"admin\",\n  \"is_active\": true,\n  \"is_banned\": false,\n  \"last_login\": \"2026-12-16T13:31:44.600555Z\",\n  \"role\": \"admin\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "item": [
+        {
+          "name": "get orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/orders/?page=1&order=-id&age=18",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "order",
+                  "value": "-id"
+                },
+                {
+                  "key": "order",
+                  "value": "name",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "surname",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "email",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "phone",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "age",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "course",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "course_format",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "course_type",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "status",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "sum",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "alreadyPaid",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "created_at",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "Ол",
+                  "disabled": true
+                },
+                {
+                  "key": "surname",
+                  "value": "ро",
+                  "disabled": true
+                },
+                {
+                  "key": "email",
+                  "value": "uk",
+                  "disabled": true
+                },
+                {
+                  "key": "phone",
+                  "value": "067",
+                  "disabled": true
+                },
+                {
+                  "key": "age",
+                  "value": "18"
+                },
+                {
+                  "key": "course",
+                  "value": "JCX",
+                  "disabled": true
+                },
+                {
+                  "key": "course_format",
+                  "value": "online",
+                  "disabled": true
+                },
+                {
+                  "key": "course_type",
+                  "value": "premium",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "New",
+                  "disabled": true
+                },
+                {
+                  "key": "group",
+                  "value": "new group",
+                  "disabled": true
+                },
+                {
+                  "key": "start_date",
+                  "value": "2025-05-14",
+                  "disabled": true
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-05-14",
+                  "disabled": true
+                },
+                {
+                  "key": "filter_my",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get orders",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/?page=1&order=-id&age=18",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "order",
+                      "value": "-id"
+                    },
+                    {
+                      "key": "order",
+                      "value": "name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "surname",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "email",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "phone",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "age",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "course",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "course_format",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "course_type",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "sum",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "alreadyPaid",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "created_at",
+                      "disabled": true
+                    },
+                    {
+                      "key": "name",
+                      "value": "Ол",
+                      "disabled": true
+                    },
+                    {
+                      "key": "surname",
+                      "value": "ро",
+                      "disabled": true
+                    },
+                    {
+                      "key": "email",
+                      "value": "uk",
+                      "disabled": true
+                    },
+                    {
+                      "key": "phone",
+                      "value": "067",
+                      "disabled": true
+                    },
+                    {
+                      "key": "age",
+                      "value": "18"
+                    },
+                    {
+                      "key": "course",
+                      "value": "JCX",
+                      "disabled": true
+                    },
+                    {
+                      "key": "course_format",
+                      "value": "online",
+                      "disabled": true
+                    },
+                    {
+                      "key": "course_type",
+                      "value": "premium",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "New",
+                      "disabled": true
+                    },
+                    {
+                      "key": "group",
+                      "value": "new group",
+                      "disabled": true
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2025-05-14",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2025-05-14",
+                      "disabled": true
+                    },
+                    {
+                      "key": "filter_my",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:27:44 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "4601"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total_items\": 14,\n  \"total_pages\": 1,\n  \"prev\": false,\n  \"next\": false,\n  \"data\": [\n    {\n      \"id\": 494,\n      \"name\": \"Денис\",\n      \"surname\": \"Денисович\",\n      \"email\": \"denjia@gmail.com\",\n      \"phone\": \"380959328799\",\n      \"age\": 18,\n      \"course\": \"QACX\",\n      \"course_format\": \"online\",\n      \"course_type\": \"minimal\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-06-01T13:16:03Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 473,\n      \"name\": \"Володимир\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"online\",\n      \"course_type\": \"minimal\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-05-28T07:10:00Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"html-2022-5-1_target-05-2022\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 472,\n      \"name\": \"Володимир\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"online\",\n      \"course_type\": \"vip\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-05-28T07:09:57Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"html-2022-5-1_target-05-2022\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 471,\n      \"name\": \"Володимир\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"online\",\n      \"course_type\": \"premium\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-05-28T07:09:53Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"html-2022-5-1_target-05-2022\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 470,\n      \"name\": \"Володимир\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"online\",\n      \"course_type\": \"pro\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-05-28T07:09:42Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"html-2022-5-1_target-05-2022\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 353,\n      \"name\": \"Рома\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"static\",\n      \"course_type\": \"vip\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-05-01T13:40:06Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"gad\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 350,\n      \"name\": \"Олег\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"static\",\n      \"course_type\": \"vip\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-04-30T10:44:39Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 312,\n      \"name\": \"Іван\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"JCX\",\n      \"course_format\": \"static\",\n      \"course_type\": \"vip\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-04-19T13:19:08Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 267,\n      \"name\": \"Петро\",\n      \"surname\": null,\n      \"email\": null,\n      \"phone\": null,\n      \"age\": 18,\n      \"course\": \"PCX\",\n      \"course_format\": \"online\",\n      \"course_type\": \"minimal\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-02-28T19:53:45Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": \"gad\",\n      \"manager_id\": null\n    },\n    {\n      \"id\": 222,\n      \"name\": \"Христина\",\n      \"surname\": \"михаил\",\n      \"email\": \"valentinalekseev1988885pje@rambler.ru\",\n      \"phone\": \"8(916) 170-5\",\n      \"age\": 18,\n      \"course\": \"FE\",\n      \"course_format\": \"static\",\n      \"course_type\": \"pro\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2022-01-31T14:49:43Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 135,\n      \"name\": \"Роман\",\n      \"surname\": \"романчев\",\n      \"email\": \"jean.lindstrom2017@yandex.com\",\n      \"phone\": \"8(912) 930-3\",\n      \"age\": 18,\n      \"course\": \"FS\",\n      \"course_format\": \"online\",\n      \"course_type\": \"pro\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2021-12-17T09:28:29Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 129,\n      \"name\": \"Богдан\",\n      \"surname\": \"мартынов\",\n      \"email\": \"stroutjoana@yandex.com\",\n      \"phone\": \"8(999) 890-3\",\n      \"age\": 18,\n      \"course\": \"PCX\",\n      \"course_format\": \"static\",\n      \"course_type\": \"premium\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2021-12-15T13:06:27Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 63,\n      \"name\": \"Влад\",\n      \"surname\": \"алина\",\n      \"email\": \"bennett.beeson2016@yandex.com\",\n      \"phone\": \"8(928) 205-2\",\n      \"age\": 18,\n      \"course\": \"FS\",\n      \"course_format\": \"online\",\n      \"course_type\": \"premium\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2021-11-21T19:03:36Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    },\n    {\n      \"id\": 60,\n      \"name\": \"Влад\",\n      \"surname\": \"стахеев\",\n      \"email\": \"edmund@szkolkajazdy.pl\",\n      \"phone\": \"8(920) 058-7\",\n      \"age\": 18,\n      \"course\": \"FS\",\n      \"course_format\": \"online\",\n      \"course_type\": \"premium\",\n      \"status\": null,\n      \"sum\": null,\n      \"alreadyPaid\": null,\n      \"group\": null,\n      \"created_at\": \"2021-11-21T14:59:42Z\",\n      \"manager\": null,\n      \"message\": null,\n      \"utm\": null,\n      \"manager_id\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "get comments of order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/orders/499/comments/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "499",
+                "comments",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get comments of order",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/499/comments/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "499",
+                    "comments",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:28:15 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, POST, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "172"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total_items\": 1,\n  \"total_pages\": 1,\n  \"prev\": false,\n  \"next\": false,\n  \"data\": [\n    {\n      \"id\": 6,\n      \"order\": 499,\n      \"user\": \"Oleg Karpenko\",\n      \"message\": \"nice\",\n      \"created_at\": \"2026-12-11T13:55:53.523648Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "add comment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"message\": \"Cool\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/orders/413/comments/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "413",
+                "comments",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "add comment",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"message\": \"Cool\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/orders/413/comments/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "413",
+                    "comments",
+                    ""
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Sep 2026 14:44:32 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.15"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, POST, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "387"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"comment\": {\n        \"id\": 3,\n        \"order\": 413,\n        \"user\": \" \",\n        \"message\": \"Cool\",\n        \"created_at\": \"2026-09-11T14:44:32.566540Z\"\n    },\n    \"order\": {\n        \"id\": 413,\n        \"name\": \"Кирило\",\n        \"surname\": \"\",\n        \"email\": \"\",\n        \"phone\": \"\",\n        \"age\": 15,\n        \"course\": \"PCX\",\n        \"course_format\": \"online\",\n        \"course_type\": \"minimal\",\n        \"status\": \"In work\",\n        \"sum\": null,\n        \"alreadyPaid\": null,\n        \"group\": null,\n        \"created_at\": \"2022-05-15T19:58:33Z\",\n        \"manager\": \"\",\n        \"message\": null,\n        \"utm\": \"\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "release order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/orders/498/release/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "498",
+                "release",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "release order",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/499/release/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "499",
+                    "release",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:29:29 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  \"This order has another manager\"\n]"
+            },
+            {
+              "name": "release order",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/498/release/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "498",
+                    "release",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:30:27 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "323"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 498,\n  \"name\": \"Jhon\",\n  \"surname\": \"Sur\",\n  \"email\": \"good@gmail.com\",\n  \"phone\": \"380393098298\",\n  \"age\": 55,\n  \"course\": \"PCX\",\n  \"course_format\": \"online\",\n  \"course_type\": \"incubator\",\n  \"status\": \"New\",\n  \"sum\": null,\n  \"alreadyPaid\": 45377,\n  \"group\": \"dec 2025\",\n  \"created_at\": \"2022-06-02T11:02:23Z\",\n  \"manager\": null,\n  \"message\": null,\n  \"utm\": null,\n  \"manager_id\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "edit order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "3b76d47a-6e91-414b-aac2-2f25d50b78f4",
+                  "disabled": true
+                },
+                {
+                  "key": "surname",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "dcf45cb1-b3a4-4c72-9266-521c5d5a85a5",
+                  "disabled": true
+                },
+                {
+                  "key": "age",
+                  "value": "23",
+                  "type": "text",
+                  "uuid": "a77695b7-5524-4a71-bed6-5e6219d8117a",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "afee5062-3e53-4c12-8ac6-d6f709be729e",
+                  "disabled": true
+                },
+                {
+                  "key": "sum",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "ceea2941-c25d-4ad6-80c3-8cb1aa3396bd",
+                  "disabled": true
+                },
+                {
+                  "key": "alreadyPaid",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "bded1e2c-a0b0-4cf8-bde7-72aa89b76b5d",
+                  "disabled": true
+                },
+                {
+                  "key": "group",
+                  "value": "sept 2026",
+                  "type": "text",
+                  "uuid": "4334167f-97aa-46e1-a858-d04d2067324d"
+                },
+                {
+                  "key": "course",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "0050f059-e30c-4b8c-888d-21aacb626388",
+                  "disabled": true
+                },
+                {
+                  "key": "course_format",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "470fb35d-56de-45b3-8e2b-5f87ee7b18a1",
+                  "disabled": true
+                },
+                {
+                  "key": "course_type",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "268988fc-c50f-443a-828d-dc1581f4eaa4",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/orders/17/edit/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "17",
+                "edit",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "edit order",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "surname",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "age",
+                      "value": "23",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "Dubbing"
+                    },
+                    {
+                      "key": "sum",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "alreadyPaid",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "group",
+                      "value": "sept 2026"
+                    },
+                    {
+                      "key": "course",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "course_format",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "course_type",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/orders/17/edit/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "17",
+                    "edit",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:34:06 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PUT, PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "358"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 17,\n  \"name\": \"Богдан\",\n  \"surname\": \"беляева\",\n  \"email\": \"joasia@plyty-betonowe.com.pl\",\n  \"phone\": \"8(705) 179-5\",\n  \"age\": 27,\n  \"course\": \"PCX\",\n  \"course_format\": \"online\",\n  \"course_type\": \"premium\",\n  \"status\": \"Dubbing\",\n  \"sum\": null,\n  \"alreadyPaid\": null,\n  \"group\": \"sept 2026\",\n  \"created_at\": \"2021-11-05T11:48:39Z\",\n  \"manager\": null,\n  \"message\": null,\n  \"utm\": \"gad\",\n  \"manager_id\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "add group",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "group_name",
+                  "value": "sept 2026",
+                  "type": "text",
+                  "uuid": "b5dd5eab-f2b0-47bf-9e93-4b693826f3ff"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/orders/groups/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "groups",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "add group",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "group_name",
+                      "value": "sept 2026",
+                      "type": "text",
+                      "uuid": "b5dd5eab-f2b0-47bf-9e93-4b693826f3ff"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/orders/groups/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "groups",
+                    ""
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Sep 2026 13:45:56 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.15"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, POST, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 2,\n    \"group_name\": \"sept 2026\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "get groups",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/orders/groups/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "orders",
+                "groups",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get groups",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/groups/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "groups",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 11 Sep 2026 13:46:48 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.15"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, POST, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "69"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"group_name\": \"new group\"\n    },\n    {\n        \"id\": 2,\n        \"group_name\": \"sept 2026\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "excel export",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "statistics",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/orders/order-statistics/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "order-statistics",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:35:06 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "72"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total\": 500,\n  \"agreed\": 1,\n  \"in_work\": 4,\n  \"disagreed\": 0,\n  \"dubbing\": 1,\n  \"new\": 494\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "admin pannel",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/adminPannel/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "adminPannel",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "admin pannel",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/adminPannel/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "adminPannel",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:35:29 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "GET, HEAD, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "740"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total_items\": 3,\n  \"total_pages\": 1,\n  \"prev\": false,\n  \"next\": false,\n  \"data\": [\n    {\n      \"id\": 4,\n      \"email\": \"alla@gmail.com\",\n      \"name\": \"Alla\",\n      \"surname\": \"Shevchenko\",\n      \"is_active\": false,\n      \"is_banned\": false,\n      \"last_login\": null,\n      \"total\": 0,\n      \"in_work\": 0,\n      \"agreed\": 0,\n      \"disagreed\": 0,\n      \"dubbing\": 0,\n      \"new\": 0,\n      \"role\": \"manager\"\n    },\n    {\n      \"id\": 3,\n      \"email\": \"alina@gmail.com\",\n      \"name\": \"Alina\",\n      \"surname\": \"Babak\",\n      \"is_active\": true,\n      \"is_banned\": false,\n      \"last_login\": \"2026-12-11T15:27:54.319472Z\",\n      \"total\": 1,\n      \"in_work\": 1,\n      \"agreed\": 0,\n      \"disagreed\": 0,\n      \"dubbing\": 0,\n      \"new\": 0,\n      \"role\": \"manager\"\n    },\n    {\n      \"id\": 2,\n      \"email\": \"test@example.com\",\n      \"name\": \"Oleg\",\n      \"surname\": \"Karpenko\",\n      \"is_active\": true,\n      \"is_banned\": false,\n      \"last_login\": \"2026-12-11T14:41:59.827231Z\",\n      \"total\": 2,\n      \"in_work\": 1,\n      \"agreed\": 1,\n      \"disagreed\": 0,\n      \"dubbing\": 0,\n      \"new\": 0,\n      \"role\": \"manager\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "create manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "\r",
+                  "pm.environment.set(\"manager_id\", res.user.id);\r",
+                  "const activationToken = res.activation_link.split('/').pop();\r",
+                  "pm.environment.set(\"activation_token\", activationToken);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "test@gmail.com",
+                  "type": "text",
+                  "uuid": "36c36d58-ea2a-47da-afa8-8f57b983122a"
+                },
+                {
+                  "key": "name",
+                  "value": "Олег",
+                  "type": "text",
+                  "uuid": "165483a5-eae5-4e13-ae15-95a4911e1d4a"
+                },
+                {
+                  "key": "surname",
+                  "value": "Олегович",
+                  "type": "text",
+                  "uuid": "5d8cb0d3-8e93-4a90-b44a-4dd284c888b8"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/adminPannel/create/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "adminPannel",
+                "create",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "create manager",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "test1@gmail.com"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Валентин"
+                    },
+                    {
+                      "key": "surname",
+                      "value": "Олегович"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/adminPannel/create/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "adminPannel",
+                    "create",
+                    ""
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:36:14 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "397"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"activation_link\": \"activate/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWN0aXZhdGUiLCJleHAiOjE3OTc0Mjk5NzQsImlhdCI6MTc5NzQyODE3NCwianRpIjoiZjI2MmVhNGM1MzE1NDVlZTkyNzkxMTUzODUwYTQwN2YiLCJ1c2VyX2lkIjoiNSJ9.PqOZbUje2gkbsT86LwnqLMf3t0mpaF1zwRL568EoIPg\",\n  \"user\": {\n    \"id\": 5,\n    \"email\": \"test1@gmail.com\",\n    \"name\": \"Валентин\",\n    \"surname\": \"Олегович\",\n    \"is_active\": false,\n    \"last_login\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "generate recovery link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "\r",
+                  "const recoveryToken = res.recovery_link.split('/').pop();\r",
+                  "pm.environment.set(\"recovery_token\", recoveryToken);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/adminPannel/{{manager_id}}/recovery/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "adminPannel",
+                "{{manager_id}}",
+                "recovery",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "generate recovery link",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/adminPannel/{{manager_id}}/recovery/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "adminPannel",
+                    "{{manager_id}}",
+                    "recovery",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:36:55 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "262"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"recovery_link\": \"recovery/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVjb3ZlcnkiLCJleHAiOjE3OTc0MzAwMTUsImlhdCI6MTc5NzQyODIxNSwianRpIjoiMmQwYzQ4MDM3Zjg2NDBiYTk0ODI1NjNjZTMwMjg3M2UiLCJ1c2VyX2lkIjoiNSJ9.OSBlMoJZNPwgYGUAdC4wjxsCKORrZylPAv9L0_saXGA\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "ban / unban manager",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"is_active\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/adminPannel/{{manager_id}}/status/",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "adminPannel",
+                "{{manager_id}}",
+                "status",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ban / unban manager",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"is_active\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/adminPannel/{{manager_id}}/status/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "adminPannel",
+                    "{{manager_id}}",
+                    "status",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:38:20 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "171"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"id\": 3,\n    \"email\": \"alina@gmail.com\",\n    \"name\": \"Alina\",\n    \"surname\": \"Babak\",\n    \"is_active\": false,\n    \"is_banned\": true,\n    \"last_login\": \"2026-12-11T15:27:54.319472Z\",\n    \"role\": \"manager\"\n  }\n}"
+            },
+            {
+              "name": "ban / unban manager",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"is_active\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/adminPannel/{{manager_id}}/status/",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "adminPannel",
+                    "{{manager_id}}",
+                    "status",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 13:38:45 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.18"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Allow",
+                  "value": "PATCH, OPTIONS"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "171"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"id\": 3,\n    \"email\": \"alina@gmail.com\",\n    \"name\": \"Alina\",\n    \"surname\": \"Babak\",\n    \"is_active\": true,\n    \"is_banned\": false,\n    \"last_login\": \"2026-12-11T15:27:54.319472Z\",\n    \"role\": \"manager\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
